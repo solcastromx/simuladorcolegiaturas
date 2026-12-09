@@ -25,7 +25,7 @@ details summary{cursor:pointer;font-weight:600}.row{display:grid;grid-template-c
 <label>Nombre<input id="nombre" maxlength="60"></label>
 <label>Licenciatura<select id="carrera"></select></label>
 <label>Periodo<select id="periodo"><option value="P">Primavera 2027</option><option value="O">Otoño 2027</option></select></label>
-<label>¿Plan ideal?<select id="ideal"><option value="si">Sí</option><option value="no">No</option></select></label>
+<label><span id="lplan">¿Plan primavera?</span><select id="ideal"><option value="si">Sí</option><option value="no">No</option></select></label>
 <label id="hw" hidden>Cantidad de horas<input id="horas" type="number" min="1" max="60" step="1"></label>
 <p class="hint" id="info"></p></fieldset>
 <fieldset><legend>Beca</legend>
@@ -486,7 +486,7 @@ function layout(s,c){
   rect(388,142,188,46,"#23201e",8);text("INICIO DE CLASES",482,157,7.5,"800","#ffffff","center");text(per.ini,482,177,14,"800","#ffffff","center",172);
   let ex="Por confirmar";
   if(s.pase)ex="Pase directo";else if(s.fexamen){const [y,m,d]=s.fexamen.split("-").map(Number);ex=f(new Date(y,m-1,d));}
-  const plan=(c.ideal?"Plan ideal":"Carga personalizada")+(c.horas?" · "+c.horas+" horas":"");
+  const plan=(c.ideal?(s.periodo==="O"?"Plan ideal":"Plan primavera"):"Carga personalizada")+(c.horas?" · "+c.horas+" horas":"");
   [["PERIODO",per.n],["PLAN 1er SEMESTRE",plan],["EXAMEN",ex]].forEach((d,i)=>{
     const x=36+[0,130,330][i],mx=[120,190,200][i];text(d[0],x,197,6.5,"600",GR);text(d[1],x,209,9,"600","#23201e","left",mx);});
 
@@ -562,7 +562,7 @@ function update(){
   const car=$("carrera").value,med=car==="Medicina",enf=car==="Enfermería";
   if(med)$("ideal").value="si";$("ideal").disabled=med;
   $("hw").hidden=$("ideal").value!=="no";
-  const oto=$("periodo").value==="O";$("info").textContent=med?(oto?"Medicina: plan ideal de "+HO[car]+" horas; no se cursa por horas.":"Medicina tiene cuota fija; no se cursa por horas."):$("ideal").value==="si"?"Plan ideal: "+(oto?HO:H)[car]+" horas.":"";
+  const oto=$("periodo").value==="O";$("lplan").textContent=oto?"¿Plan ideal?":"¿Plan primavera?";$("info").textContent=med?(oto?"Medicina: plan ideal de "+HO[car]+" horas; no se cursa por horas.":"Medicina tiene cuota fija; no se cursa por horas."):$("ideal").value==="si"?(oto?"Plan ideal: ":"Plan primavera: ")+(oto?HO:H)[car]+" horas.":"";
   if(enf){$("beca").value="none";$("colegio").checked=false;}$("beca").disabled=enf;
   const b=$("beca").value;$("cfw").hidden=b!=="conf";$("pw").hidden=b!=="man";
   const col=!enf&&(b==="none"||b==="magis");if(!col)$("colegio").checked=false;$("cw").hidden=!col;
