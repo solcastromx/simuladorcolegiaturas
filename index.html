@@ -494,12 +494,13 @@ function layout(s,c){
   if(c.pct||c.incl)text(c.incl?"Ya incluye tu "+c.etq:"Ya incluye "+c.pct+"% de beca",52,316,8.5,"800","#ffffff","left",240);
   rect(316,220,260,106,SOFT,10);
   const fila=(a,b,y,w="400",col="#23201e")=>{text(a,330,y,9,w,col,"left",160);text(b,562,y,9.5,w,col,"right");};
-  if(c.incl){fila("Colegiatura del semestre",money(c.neto),250,"800");fila("Beca Enfermería "+C.enfBeca+"%","Ya incluida",272,"600",DK);}
-  else{fila("Colegiatura sin beca",money(c.base),243);
-    fila(c.etq+(c.pct?" ("+c.pct+"%)":""),c.pct?"– "+money(r2(c.base-c.neto)):"$0",265,"600",DK);
-    rect(330,277,232,.8,LN);fila("Colegiatura del semestre",money(c.neto),297,"800");
-    if(c.pct)text("Ahorras "+money(r2(c.base-c.neto))+" este semestre",330,315,8,"600",GR);}
-
+  if(c.incl){fila("Colegiatura del semestre",money(c.neto),248,"800");fila("Beca Enfermería "+C.enfBeca+"%","Ya incluida",268,"600",DK);
+    if(c.examen){rect(330,279,232,.8,LN);fila("Trámite de admisión",money(c.examen),299,"600");}}
+  else{fila("Colegiatura sin beca",money(c.base),238);
+    fila(c.etq+(c.pct?" ("+c.pct+"%)":""),c.pct?"– "+money(r2(c.base-c.neto)):"$0",256,"600",DK);
+    rect(330,264,232,.8,LN);fila("Colegiatura del semestre",money(c.neto),282,"800");
+    if(c.pct)text("Ahorras "+money(r2(c.base-c.neto))+" este semestre",330,295,8,"600",GR);
+    if(c.examen){rect(330,302,232,.8,LN);fila("Trámite de admisión",money(c.examen),318,"600");}}
   text("Tu calendario de pagos",36,350,11.5,"800");
   text("5 pagos iguales de colegiatura",576,350,8,"600",DK,"right");
   rect(58,368,496,1.5,LN);
