@@ -573,6 +573,7 @@ adj("Costo por hora",C.hora,v=>C.hora=v);adj("Medicina, mensualidad",C.med,v=>C.
 Object.keys(H).filter(k=>H[k]!==null).forEach(k=>adj("Horas · "+k,H[k],v=>H[k]=v));
 $("f").addEventListener("input",update);$("f").addEventListener("change",update);
 $("dl").onclick=()=>{update();if($("dl").disabled)return;
-  pdf(cur.o).save("Simulador 2027 "+cur.s.nombre.trim().replace(/[^\p{L}\p{N} _-]/gu,"")+".pdf");};
+  const lim=t=>t.trim().replace(/[^\p{L}\p{N} _-]/gu,"").replace(/\s+/g,"_");
+  pdf(cur.o).save(lim(cur.s.nombre)+"_"+cur.s.periodo+"27_"+lim(cur.s.carrera)+".pdf");};
 document.fonts.ready.then(update);update();
 </script></body></html>
