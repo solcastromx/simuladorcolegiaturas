@@ -43,7 +43,6 @@ details summary{cursor:pointer;font-weight:600}.row{display:grid;grid-template-c
 <fieldset><legend>Asesora</legend>
 <label>¿Quién es la asesora?<select id="asesora"><option value="">Selecciona…</option></select></label>
 <p class="hint" id="ainfo"></p></fieldset>
-<fieldset><details><summary>Ajustar costos y horas</summary><p class="hint">Los cambios aplican solo mientras la página esté abierta.</p><div id="adj"></div></details></fieldset>
 <p id="err" role="alert"></p><button id="dl">Descargar PDF</button>
 </form><div id="prev"></div></main>
 <script>/** @license
@@ -568,10 +567,6 @@ function update(){
 }
 Object.keys(H).forEach(k=>$("carrera").add(new Option(k,k)));Object.keys(ASE).forEach(k=>$("asesora").add(new Option(k,k)));
 try{const a=localStorage.getItem("asesora");if(a&&ASE[a])$("asesora").value=a;}catch(e){}
-const adj=(t,v,set)=>{const l=document.createElement("label");l.className="row";l.textContent=t;const i=document.createElement("input");i.type="number";i.min=0;i.value=v;
-  i.oninput=e=>{e.stopPropagation();if(Number(i.value)>0){set(Number(i.value));update();}};l.append(i);$("adj").append(l);};
-adj("Costo por hora",C.hora,v=>C.hora=v);adj("Medicina, mensualidad",C.med,v=>C.med=v);
-Object.keys(H).filter(k=>H[k]!==null).forEach(k=>adj("Horas · "+k,H[k],v=>H[k]=v));
 $("f").addEventListener("input",update);$("f").addEventListener("change",update);
 $("dl").onclick=()=>{update();if($("dl").disabled)return;
   const lim=t=>t.trim().replace(/[^\p{L}\p{N} _-]/gu,"").replace(/\s+/g,"_");
