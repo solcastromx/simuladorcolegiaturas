@@ -35,12 +35,11 @@ details summary{cursor:pointer;font-weight:600}.row{display:grid;grid-template-c
 <label class="c" id="cw"><input type="checkbox" id="colegio">Viene de Colegio IBERO (+5%)</label>
 <p class="hint" id="binfo"></p></fieldset>
 <fieldset><legend>Examen y otros pagos</legend>
-<label>Fecha límite de inscripción<input type="date" id="flimite"></label>
-<p class="hint" id="hlim"></p>
-<label class="c"><input type="checkbox" id="docs" checked>Mostrar documentos a entregar</label>
 <label class="c"><input type="checkbox" id="pase">Pase directo (sin examen)</label>
 <label>Fecha de examen<input type="date" id="fexamen"></label>
 <label class="c"><input type="checkbox" id="examen" checked>Cobrar examen de admisión ($1,800)</label>
+<label>Fecha límite de inscripción<input type="date" id="flimite"></label>
+<p class="hint" id="hlim"></p>
 <label class="c"><input type="checkbox" id="ingles">Incluir inglés, opcional ($4,810)</label>
 <p class="hint">En carreras de la salud se agrega la nota sobre el uniforme.</p></fieldset>
 <fieldset><legend>Asesora</legend>
@@ -514,7 +513,7 @@ function layout(s,c){
   let lim=per.doc;if(s.flimite){const [ly,lm,ld]=s.flimite.split("-").map(Number);lim=f(new Date(ly,lm-1,ld));}
   rect(36,y,540,46,SOFT,8);rect(36,y,5,46,RED);
   text("FECHA LÍMITE DE INSCRIPCIÓN",52,y+16,7,"800",DK);text(lim,52,y+36,15,"800","#23201e","left",185);
-  if(s.docs){rect(246,y+8,.6,30,LN);text("DOCUMENTOS A ENTREGAR",262,y+16,7,"800",DK);
+  {rect(246,y+8,.6,30,LN);text("DOCUMENTOS A ENTREGAR",262,y+16,7,"800",DK);
     [["Acta de nacimiento",262,y+29],["CURP",262,y+40],["Constancia de bachillerato",410,y+29],["Pago de la primera mensualidad",410,y+40]].forEach(d=>{text("•",d[1],d[2],8,"800",RED);text(d[0],d[1]+9,d[2],8,"600","#23201e","left",148);});}
   y+=60;
   if(c.otros.length){text(c.otros.map(o=>o[0]+": "+money(o[1])).join("   ·   "),36,y,9,"800","#23201e","left",540);y+=12;}
@@ -554,7 +553,7 @@ function pdf(o){const d=newDoc();for(const e of o){
   else{d.setFont("M"+e.w);d.setFontSize(e.size);d.setTextColor(e.fill);d.text(e.t,e.x,e.y);}}
   const q=o.find(e=>e.n==="qr");d.link(q.x,q.y,q.w,q.h,{url:QRURL});return d;}
 
-const IDS=["nombre","carrera","periodo","ideal","horas","beca","cpct","pct","fexamen","flimite","asesora"],CHK=["colegio","pase","examen","ingles","docs"];
+const IDS=["nombre","carrera","periodo","ideal","horas","beca","cpct","pct","fexamen","flimite","asesora"],CHK=["colegio","pase","examen","ingles"];
 const state=()=>Object.fromEntries([...IDS.map(i=>[i,$(i).value]),...CHK.map(i=>[i,$(i).checked])]);
 let cur;
 function update(){
