@@ -37,6 +37,7 @@ details summary{cursor:pointer;font-weight:600}.row{display:grid;grid-template-c
 <fieldset><legend>Examen y otros pagos</legend>
 <label>Fecha límite de inscripción<input type="date" id="flimite"></label>
 <p class="hint" id="hlim"></p>
+<label class="c"><input type="checkbox" id="docs" checked>Mostrar documentos a entregar</label>
 <label class="c"><input type="checkbox" id="pase">Pase directo (sin examen)</label>
 <label>Fecha de examen<input type="date" id="fexamen"></label>
 <label class="c"><input type="checkbox" id="examen" checked>Cobrar examen de admisión ($1,800)</label>
@@ -509,12 +510,16 @@ function layout(s,c){
     text(String(i+1),x+52,367.5,9,"800","#ffffff","center");
     text(MESF[mm]+(i===0?"":""),x+52,391,12,"800","#23201e","center",96);text("vence "+dd+" "+mm+" "+yy,x+52,404,8,"600",GR,"center");
     if(i===0)text("Pago de inicio",x+52,413,6.5,"600",DK,"center");});
-  let y=436;
+  let y=430;
   let lim=per.doc;if(s.flimite){const [ly,lm,ld]=s.flimite.split("-").map(Number);lim=f(new Date(ly,lm-1,ld));}
-  text("Fecha límite de inscripción: "+lim,36,y,9,"800",DK);y+=12;
+  rect(36,y,540,46,SOFT,8);rect(36,y,5,46,RED);
+  text("FECHA LÍMITE DE INSCRIPCIÓN",52,y+16,7,"800",DK);text(lim,52,y+36,15,"800","#23201e","left",185);
+  if(s.docs){rect(246,y+8,.6,30,LN);text("DOCUMENTOS A ENTREGAR",262,y+16,7,"800",DK);
+    [["Acta de nacimiento",262,y+29],["CURP",262,y+40],["Constancia de bachillerato",410,y+29],["Pago de la primera mensualidad",410,y+40]].forEach(d=>{text("•",d[1],d[2],8,"800",RED);text(d[0],d[1]+9,d[2],8,"600","#23201e","left",148);});}
+  y+=60;
   if(c.otros.length){text(c.otros.map(o=>o[0]+": "+money(o[1])).join("   ·   "),36,y,9,"800","#23201e","left",540);y+=12;}
-  y+=12;
-  img("qr",36,y,88,88);
+  y+=2;
+  img("qr",36,y,78,78);
   text("Continúa tu proceso de inscripción",140,y+10,11.5,"800");
   const sc=score(s.carrera);
   const pasos=["Escanea el código QR y llena tu solicitud de admisión.",
@@ -523,14 +528,14 @@ function layout(s,c){
     s.pase?"Entrega tus documentos para validar tu beca.":"Estudia y presenta tu examen para obtener un puntaje aprobatorio: "+sc+" o superior."];
   let py=y+27;pasos.forEach((t,i)=>{wrap(t,8.5,"400",410).forEach((l,k)=>{if(!k)text((i+1)+".",140,py,8.5,"800",RED);text(l,153,py,8.5);py+=10.5;});py+=2.5;});
   const asl=s.asesora?"Tu asesora: "+s.asesora+"  ·  Tel. "+TEL+"  ·  "+ASE[s.asesora]:"";
-  y=Math.max(y+88,py)+12;
+  y=Math.max(y+78,py)+10;
   if(asl){let z=9.5;while(z>6&&tw(asl,z,"800")>528)z-=.5;rect(36,y-z-1,tw(asl,z,"800")+12,z+7,"#ffe66b",3);text(asl,42,y,z,"800","#23201e");}
-  y+=21;rect(36,y-9,540,.6,LN);
+  y+=19;rect(36,y-9,540,.6,LN);
   const notas=["Las colegiaturas suelen tener incrementos anuales, aplicables cada enero de acuerdo con la inflación.",
     "El pago de verano depende de la inscripción de materias."];
   if(c.pct||c.incl)notas.push("Beca: el porcentaje mostrado es solo informativo. La beca depende de tu promedio y de tu puntaje en el examen de admisión, y se oficializa hasta que el área de becas valide tus documentos. Es fundamental consultar el Reglamento de Becas aplicable a IBERO Tijuana.");
   if(SALUD.includes(s.carrera))notas.push("Uniforme: consulta su costo en caja o con tu coordinación de programa. No es obligatorio cubrir su costo cada semestre.");
-  notas.push("Simulador con costos estimados 2027, sujetos a confirmación y a cambios según el porcentaje de beca, las horas clase y los conceptos elegidos. El curso de inglés se paga por separado de las colegiaturas.");
+  notas.push("Simulador con costos estimados 2027, sujetos a confirmación. El curso de inglés se paga por separado de las colegiaturas.");
   text("NOTAS",36,y,7,"800",DK);y+=10;
   notas.forEach((n,i)=>{wrap(n,7,"400",525).forEach((l,k)=>{if(!k)text((i+1)+".",36,y,7,"800",RED);text(l,48,y,7,"400",GR);y+=8.6;});y+=1.5;});
   text("¡Forma parte de la red de universidades más grande del mundo!",306,y+10,9,"800",DK,"center");
@@ -549,7 +554,7 @@ function pdf(o){const d=newDoc();for(const e of o){
   else{d.setFont("M"+e.w);d.setFontSize(e.size);d.setTextColor(e.fill);d.text(e.t,e.x,e.y);}}
   const q=o.find(e=>e.n==="qr");d.link(q.x,q.y,q.w,q.h,{url:QRURL});return d;}
 
-const IDS=["nombre","carrera","periodo","ideal","horas","beca","cpct","pct","fexamen","flimite","asesora"],CHK=["colegio","pase","examen","ingles"];
+const IDS=["nombre","carrera","periodo","ideal","horas","beca","cpct","pct","fexamen","flimite","asesora"],CHK=["colegio","pase","examen","ingles","docs"];
 const state=()=>Object.fromEntries([...IDS.map(i=>[i,$(i).value]),...CHK.map(i=>[i,$(i).checked])]);
 let cur;
 function update(){
