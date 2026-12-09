@@ -452,8 +452,8 @@ function calc(s){
   const pagos=[mens,mens,mens,mens,mens];
   const examen=(s.examen&&!s.pase)?C.examen:0;
   const otros=[];
-  if(examen)otros.push(["Examen de admisión",C.examen]);
-  if(s.ingles)otros.push(["Inglés",C.ingles]);
+  if(examen)otros.push(["Trámite de admisión",C.examen]);
+  if(s.ingles)otros.push(["Inglés (se paga por separado)",C.ingles]);
   return{med,enf,ideal,horas,base,pct,etq,incl,neto,mens,pagos,otros,examen,err};
 }
 
@@ -509,7 +509,7 @@ function layout(s,c){
     if(i===0)text("Pago de inicio",x+52,413,6.5,"600",DK,"center");});
   let y=436;
   text("Fecha límite para entregar documentos de primer semestre: "+per.doc,36,y,8,"600",GR);y+=12;
-  if(c.otros.length){text("Pagos aparte (no forman parte de las parcialidades): "+c.otros.map(o=>o[0]+" "+money(o[1])).join("  ·  "),36,y,8,"600",GR,"left",540);y+=12;}
+  if(c.otros.length){text(c.otros.map(o=>o[0]+": "+money(o[1])).join("   ·   "),36,y,9,"800","#23201e","left",540);y+=12;}
   y+=12;
   img("qr",36,y,88,88);
   text("Continúa tu proceso de inscripción",140,y+10,11.5,"800");
